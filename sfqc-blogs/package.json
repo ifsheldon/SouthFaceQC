@@ -1,0 +1,50 @@
+{
+  "name": "sfqc-blogs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check",
+    "format": "biome format --write",
+    "guide:breaks": "bun scripts/measure-breaks.ts",
+    "guide:test": "bun scripts/test-figures.ts",
+    "guide:compare": "bun scripts/compare.ts"
+  },
+  "dependencies": {
+    "entities": "^9.0.0",
+    "katex": "0.19.1",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "pixelmatch": "^8.0.0",
+    "playwright": "1.65.2",
+    "pngjs": "^7.0.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "bun@1.4.5",
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ]
+}

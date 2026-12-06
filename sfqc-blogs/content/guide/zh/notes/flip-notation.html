@@ -1,0 +1,6 @@
+<aside class="note" aria-label="旁注：翻转记号 X 的 e 次方">
+<p class="nl"><span>旁注</span>怎样读翻转记号 $X^{e}$</p>
+<p><strong>比特顺序：</strong>比特串 $e = e_1e_0$ 的顺序和 ket 标签 $x = x_1x_0$ 相同，量子比特 0 是最右边的一位。第 11 步会把同样的比特写成向量，那时量子比特 0 排在最前面。</p>
+<p><strong>上标：</strong>上标就是在每个量子比特上取幂：$X^{e} = \underline{X^{e_1}X^{e_0}}$，因为 $X^0 = I$ 表示不翻转，$X^1 = X$ 表示翻转。例如 $X^{01} = \underline{IX} = X_0$，$X^{11} = \underline{XX} = X_0X_1$。</p>
+<p><strong>作用在基矢上：</strong>在 $e$ 为 1 的位置上翻转比特，就是与 $e$ 做 XOR。例如 $X^{01}\ket{10} = \ket{11}$，因为 $10 \xor 01 = 11$。</p>
+</aside>

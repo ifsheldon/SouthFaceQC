@@ -1,0 +1,7 @@
+<aside class="note" aria-label="Side note: making the quantum repetition code">
+<p class="nl"><span>Side note</span>How the quantum repetition code is made</p>
+<div class="enc"></div>
+<p>Start with the data on qubit 0, $a\ket{0} + b\ket{1}$, and fresh qubits 1 and 2 in $\ket{0}$. Apply two CNOTs, both controlled by qubit 0, one into each fresh qubit.</p>
+<p>Follow the two branches. A CNOT XORs its control bit into its target. In the $\ket{0}$ branch nothing changes, so it stays $\ket{000}$. In the $\ket{1}$ branch both fresh qubits flip, giving $\ket{111}$. Gates act on each branch separately, so $\ket{00}(a\ket{0} + b\ket{1})$ becomes $a\ket{000} + b\ket{111}$. The fresh qubits are written on the left because they have the higher numbers.</p>
+<p>Each branch is now a classical codeword, and $a$ and $b$ are untouched: the classical code is applied inside every branch. This is not three copies of the qubit, which Step 1 shows is a different state. Running the same two CNOTs again undoes the encoding, because each CNOT undoes itself. Physicists call this the <dfn>three-qubit bit-flip code</dfn>.</p>
+</aside>

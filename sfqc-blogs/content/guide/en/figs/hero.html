@@ -1,0 +1,130 @@
+<header class="hero">
+<div class="wrap">
+<div class="hero-head">
+<div class="hero-title">
+<h1>South Face of Quantum Error Correction<span class="h1-sub">An introduction to QEC for CS learners</span></h1>
+</div>
+<p class="lead">{{LEAD}}</p>
+</div>
+<figure class="hero-fig hero-mtn">
+<svg class="mtn" viewBox="0 0 1200 600" role="img" aria-labelledby="mtn-t mtn-d">
+<title id="mtn-t">Two routes up the mountain of quantum error correction</title>
+<desc id="mtn-d">A mountain seen from the side. On the left, the steep north face in shadow: two roped physicists climb it past crevasses labelled observables, “measure Z0Z1”, Pauli group, anticommutation and stabilizer formalism, and a CS learner hangs from the lip of the “measure Z0Z1” crevasse. On the right, the sunlit south face: CS learners with backpacks walk a switchback trail from the trailhead past Camp 1 (circuits), Camp 2 (matrices) and Camp 3 (bits). At the summit, under a flag reading CSS codes, an AI guide points down the north face and says “This way is quicker!”</desc>
+<defs>
+<linearGradient id="mtn-sky" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#060e28"/><stop offset=".5" stop-color="#11275c"/><stop offset="1" stop-color="#3b3b78"/></linearGradient>
+<linearGradient id="mtn-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e5e" stop-opacity="0"/><stop offset="1" stop-color="#ffb070" stop-opacity=".5"/></linearGradient>
+<radialGradient id="mtn-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".85"/><stop offset="1" stop-color="#ff9e5e" stop-opacity="0"/></radialGradient>
+<radialGradient id="mtn-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9be7ff" stop-opacity=".55"/><stop offset="1" stop-color="#9be7ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="mtn-n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3866"/><stop offset="1" stop-color="#101833"/></linearGradient>
+<linearGradient id="mtn-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3bfdc"/><stop offset=".5" stop-color="#8197b8"/><stop offset="1" stop-color="#63809a"/></linearGradient>
+<clipPath id="mtn-clip"><rect width="1200" height="600" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#mtn-clip)">
+<rect width="1200" height="600" fill="url(#mtn-sky)"/>
+<rect x="560" y="180" width="640" height="420" fill="url(#mtn-dawn)"/>
+<circle cx="1100" cy="100" r="85" fill="url(#mtn-sun)"/><circle cx="1100" cy="100" r="26" fill="#ffe2a0"/>
+<circle cx="24" cy="30" r="1.6" fill="#dfe7ff" opacity=".75"/>
+<circle cx="120" cy="60" r="1.2" fill="#dfe7ff" opacity=".75"/>
+<circle cx="205" cy="24" r="1.8" fill="#dfe7ff" opacity=".75"/>
+<circle cx="262" cy="92" r="1.2" fill="#dfe7ff" opacity=".75"/>
+<circle cx="330" cy="70" r="1.4" fill="#dfe7ff" opacity=".75"/>
+<circle cx="88" cy="110" r="1.1" fill="#dfe7ff" opacity=".75"/>
+<circle cx="250" cy="250" r="1.3" fill="#dfe7ff" opacity=".75"/>
+<circle cx="430" cy="88" r="1.1" fill="#dfe7ff" opacity=".75"/>
+<circle cx="30" cy="330" r="1.2" fill="#dfe7ff" opacity=".75"/>
+<circle cx="150" cy="280" r="1.5" fill="#dfe7ff" opacity=".75"/>
+<circle cx="300" cy="160" r="1.2" fill="#dfe7ff" opacity=".75"/>
+<circle cx="60" cy="240" r="1.0" fill="#dfe7ff" opacity=".75"/>
+<circle cx="210" cy="350" r="1.1" fill="#dfe7ff" opacity=".75"/>
+<circle cx="110" cy="380" r="1.4" fill="#dfe7ff" opacity=".75"/>
+<circle cx="380" cy="120" r="1.0" fill="#dfe7ff" opacity=".75"/>
+<circle cx="160" cy="130" r="1.0" fill="#dfe7ff" opacity=".75"/>
+<polygon points="0,600 0,452 50,420 95,446 150,398 205,440 240,426 290,600" fill="#18234d"/>
+<polygon points="1060,600 1150,322 1200,348 1200,600" fill="#5a5d8e" opacity=".55"/>
+<polygon points="540,64 538,88 507,111 504,135 483,159 484,183 452,206 452,230 432,254 430,278 398,301 401,325 380,349 375,372 346,396 351,420 327,444 321,467 294,491 300,515 272,539 267,562 250,586 1200,586 1200,452 1130,418 1060,368 980,322 900,282 830,238 760,196 690,160 630,118 580,92 562,78 540,64" fill="url(#mtn-s)"/>
+<polygon points="540,64 538,88 507,111 504,135 483,159 484,183 452,206 452,230 432,254 430,278 398,301 401,325 380,349 375,372 346,396 351,420 327,444 321,467 294,491 300,515 272,539 267,562 250,586 628,586 606,450 585,330 562,240 552,150 540,64" fill="url(#mtn-n)"/>
+<path d="M554 110 L528 156" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+<path d="M526 162 L500 208" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+<path d="M497 214 L471 260" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+<path d="M468 266 L442 312" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+<path d="M439 318 L413 364" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+<path d="M410 370 L384 416" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+<path d="M381 422 L355 468" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+<path d="M352 474 L326 520" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+<path d="M323 526 L297 572" stroke="#9fb6e8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+<path d="M640 150 C 700 190 760 205 820 250" stroke="#e7edf9" stroke-width="2" fill="none" opacity=".25"/>
+<path d="M650 260 C 760 300 860 320 960 352" stroke="#e7edf9" stroke-width="2" fill="none" opacity=".25"/>
+<path d="M640 390 C 780 410 900 420 1040 410" stroke="#e7edf9" stroke-width="2" fill="none" opacity=".25"/>
+<path d="M540 64 L528 82 L522 78 L514 98 L527 92 L537 106 L549 93 L561 103 L574 91 L568 87 Z" fill="#eef3ff"/>
+<path d="M600 586 C 760 548 940 512 1200 478 L1200 586 Z" fill="#4f8a5c" opacity=".7"/>
+<path d="M1076 494 L1063 528 L1089 528 Z" fill="#2f6b45"/>
+<path d="M1100 487 L1089 516 L1111 516 Z" fill="#2f6b45"/>
+<path d="M1126 503 L1114 534 L1138 534 Z" fill="#2f6b45"/>
+<path d="M1050 520 L1040 546 L1060 546 Z" fill="#2f6b45"/>
+<path d="M1188 479 L1178 506 L1198 506 Z" fill="#2f6b45"/>
+<rect y="582" width="1200" height="18" fill="#0b1630"/>
+<path d="M504 146 L528 144 L522 156 L512 162 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3"/>
+<path class="mt-hole-ln" d="M480 142 L502 146" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text class="mt-hole" x="476" y="146" text-anchor="end">stabilizer formalism</text>
+<path d="M471 234 L495 232 L489 244 L479 250 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3"/>
+<path class="mt-hole-ln" d="M431 230 L469 234" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text class="mt-hole" x="427" y="234" text-anchor="end">anticommutation</text>
+<path d="M442 322 L466 320 L460 332 L450 338 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3"/>
+<path class="mt-hole-ln" d="M382 318 L440 322" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text class="mt-hole" x="378" y="322" text-anchor="end">Pauli group</text>
+<path d="M400 405 L434 402 L425 422 L411 432 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3"/>
+<path class="mt-hole-ln" d="M335 404 L398 405" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text class="mt-hole" x="331" y="408" text-anchor="end">“measure Z₀Z₁”</text>
+<path d="M359 490 L383 488 L377 500 L367 506 Z" fill="#03060f" stroke="#8ea2d6" stroke-width="1.3"/>
+<path class="mt-hole-ln" d="M289 486 L357 490" stroke="#a9b8e6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text class="mt-hole" x="285" y="490" text-anchor="end">observables</text>
+<path d="M469 188 C 447 236 440 242 422 274 C 412 312 428 332 444 344" stroke="#ffd166" stroke-width="1.6" fill="none"/>
+<circle cx="444" cy="344" r="2.6" fill="#e8edf7"/>
+<g transform="translate(469 206) rotate(22) scale(1.0)" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -14 L-6 0 M0 -14 L7 -1" stroke="#1b2033" stroke-width="3.4" fill="none"/><path d="M0 -30 L0 -14" stroke="#e63946" stroke-width="7" fill="none"/><path d="M0 -26 L8 -19" stroke="#e63946" stroke-width="3.4" fill="none"/><path d="M8 -19 L14 -36 M10 -38 L18 -34" stroke="#e8edf7" stroke-width="2" fill="none"/><circle cx="0" cy="-37" r="6" fill="#f2c9a0"/><path d="M-6.5 -38 A6.5 6.5 0 0 1 6.5 -38 Z" fill="#ffd166"/></g>
+<g transform="translate(422 292) rotate(22) scale(1.0)" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -14 L-6 0 M0 -14 L7 -1" stroke="#1b2033" stroke-width="3.4" fill="none"/><path d="M0 -30 L0 -14" stroke="#f77f00" stroke-width="7" fill="none"/><path d="M0 -26 L8 -19" stroke="#f77f00" stroke-width="3.4" fill="none"/><path d="M8 -19 L14 -36 M10 -38 L18 -34" stroke="#e8edf7" stroke-width="2" fill="none"/><circle cx="0" cy="-37" r="6" fill="#f2c9a0"/><path d="M-6.5 -38 A6.5 6.5 0 0 1 6.5 -38 Z" fill="#ffd166"/></g>
+<g transform="translate(417 446) rotate(0) scale(1.0)" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="-32" width="10" height="15" rx="3" fill="#f4a261"/><path d="M0 -14 L-3 0 M0 -14 L3 0" stroke="#1b2033" stroke-width="3.4" fill="none"/><path d="M0 -30 L0 -14" stroke="#3a86ff" stroke-width="7" fill="none"/><path d="M-2 -28 L-6 -48 M2 -28 L6 -48" stroke="#3a86ff" stroke-width="3.4" fill="none"/><circle cx="0" cy="-37" r="6" fill="#f2c9a0"/></g>
+<text class="mt-q" x="433" y="438">?</text>
+<text class="mt-face" x="36" y="186">NORTH FACE</text>
+<text class="mt-note" x="36" y="212">Physicists’ route:</text>
+<text class="mt-note" x="36" y="232">steep, scenic, and full</text>
+<text class="mt-note" x="36" y="252">of hidden crevasses</text>
+<polyline points="1172,580 860,540 1060,468 800,430 960,372 742,318 862,282 680,220 734,188 608,128 548,68" fill="none" stroke="#fff6dc" stroke-width="3" stroke-dasharray="7 7" stroke-linejoin="round" opacity=".95"/>
+<path d="M1178 582 L1178 552" stroke="#8a5a2b" stroke-width="3"/><rect x="1150" y="540" width="40" height="14" rx="2" fill="#c98b4a"/>
+<text class="mt-steps" x="1190" y="532" text-anchor="end">Trailhead</text>
+<path d="M842 540 L860 516 L878 540 Z" fill="#f4a261" stroke="#0b1630" stroke-width="1.2"/><path d="M860 516 L856 540 L864 540 Z" fill="#0b1630" opacity=".55"/><path d="M860 516 L860 500 L874 505 L860 510" fill="#ffd166" stroke="#ffd166" stroke-width="1.2"/>
+<text class="mt-camp" x="834" y="528" text-anchor="end">Camp 1 · Circuits</text>
+<text class="mt-steps" x="834" y="548" text-anchor="end">Steps 1–6</text>
+<path d="M782 430 L800 406 L818 430 Z" fill="#f4a261" stroke="#0b1630" stroke-width="1.2"/><path d="M800 406 L796 430 L804 430 Z" fill="#0b1630" opacity=".55"/><path d="M800 406 L800 390 L814 395 L800 400" fill="#ffd166" stroke="#ffd166" stroke-width="1.2"/>
+<text class="mt-camp" x="774" y="418" text-anchor="end">Camp 2 · Matrices</text>
+<text class="mt-steps" x="774" y="438" text-anchor="end">Steps 7–10</text>
+<path d="M724 318 L742 294 L760 318 Z" fill="#f4a261" stroke="#0b1630" stroke-width="1.2"/><path d="M742 294 L738 318 L746 318 Z" fill="#0b1630" opacity=".55"/><path d="M742 294 L742 278 L756 283 L742 288" fill="#ffd166" stroke="#ffd166" stroke-width="1.2"/>
+<text class="mt-camp" x="716" y="306" text-anchor="end">Camp 3 · Bits</text>
+<text class="mt-steps" x="716" y="326" text-anchor="end">Steps 11–12</text>
+<g transform="translate(1010 556) rotate(-3) scale(1.0)" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="-32" width="10" height="15" rx="3" fill="#ffd166"/><path d="M0 -14 L6 0 M0 -14 L-7 -1" stroke="#1b2033" stroke-width="3.4" fill="none"/><path d="M0 -30 L0 -14" stroke="#06d6a0" stroke-width="7" fill="none"/><path d="M0 -26 L-8 -19" stroke="#06d6a0" stroke-width="3.4" fill="none"/><path d="M-8 -19 L-12 1" stroke="#e8edf7" stroke-width="1.6" fill="none"/><circle cx="0" cy="-37" r="6" fill="#f2c9a0"/></g>
+<g transform="translate(990 457) rotate(-6) scale(1.0)" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="-32" width="10" height="15" rx="3" fill="#e9c46a"/><path d="M0 -14 L6 0 M0 -14 L-7 -1" stroke="#1b2033" stroke-width="3.4" fill="none"/><path d="M0 -30 L0 -14" stroke="#2a9d8f" stroke-width="7" fill="none"/><path d="M0 -26 L-8 -19" stroke="#2a9d8f" stroke-width="3.4" fill="none"/><path d="M-8 -19 L-12 1" stroke="#e8edf7" stroke-width="1.6" fill="none"/><circle cx="0" cy="-37" r="6" fill="#f2c9a0"/></g>
+<g transform="translate(880 352) rotate(-8) scale(1.0)" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="-32" width="10" height="15" rx="3" fill="#90e0ef"/><path d="M0 -14 L6 0 M0 -14 L-7 -1" stroke="#1b2033" stroke-width="3.4" fill="none"/><path d="M0 -30 L0 -14" stroke="#8338ec" stroke-width="7" fill="none"/><path d="M0 -26 L-8 -19" stroke="#8338ec" stroke-width="3.4" fill="none"/><path d="M-8 -19 L-12 1" stroke="#e8edf7" stroke-width="1.6" fill="none"/><circle cx="0" cy="-37" r="6" fill="#f2c9a0"/></g>
+<g transform="translate(712 205) rotate(6) scale(0.95)" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-32" width="10" height="15" rx="3" fill="#ffd166"/><path d="M0 -14 L-6 0 M0 -14 L7 -1" stroke="#1b2033" stroke-width="3.4" fill="none"/><path d="M0 -30 L0 -14" stroke="#e76f51" stroke-width="7" fill="none"/><path d="M0 -26 L8 -19" stroke="#e76f51" stroke-width="3.4" fill="none"/><path d="M8 -19 L12 1" stroke="#e8edf7" stroke-width="1.6" fill="none"/><circle cx="0" cy="-37" r="6" fill="#f2c9a0"/></g>
+<text class="mt-face" x="1185" y="250" text-anchor="end">SOUTH FACE</text>
+<text class="mt-note" x="1185" y="276" text-anchor="end">CS learners’ route (this guide):</text>
+<text class="mt-note" x="1185" y="296" text-anchor="end">longer and gentler,</text>
+<text class="mt-note" x="1185" y="316" text-anchor="end">with a camp at each part</text>
+<path d="M556 66 L556 16" stroke="#e6ebfa" stroke-width="2.4"/><path d="M556 16 L612 26 L556 38 Z" fill="#ffd166"/>
+<text class="mt-camp" x="626" y="30">Summit · CSS codes and their families</text>
+<text class="mt-steps" x="626" y="50">Steps 13–15</text>
+<circle cx="534" cy="40" r="34" fill="url(#mtn-glow)"/>
+<path d="M534 12 l2.2 5 5 2.2 -5 2.2 -2.2 5 -2.2 -5 -5 -2.2 5 -2.2 Z" fill="#9be7ff" transform="translate(-22 -4) scale(.8)"/>
+<path d="M534 19 L534 12" stroke="#9be7ff" stroke-width="1.6"/><circle cx="534" cy="10.5" r="2.4" fill="#9be7ff"/>
+<g transform="translate(534 66) rotate(0) scale(1.05)" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -14 L6 0 M0 -14 L-7 -1" stroke="#1b2033" stroke-width="3.4" fill="none"/><path d="M0 -30 L0 -14" stroke="#9be7ff" stroke-width="7" fill="none"/><path d="M0 -26 L-24 -31" stroke="#9be7ff" stroke-width="3.4" fill="none"/><circle cx="0" cy="-37" r="6" fill="#f2c9a0"/></g>
+<g class="mt-bubble"><path d="M486 38 L506 34 L494 50 Z" fill="#fff6dc"/>
+<rect x="290" y="16" width="202" height="38" rx="12" fill="#fff6dc"/>
+<text class="mt-say" x="391" y="41" text-anchor="middle">“This way is quicker!”</text></g>
+<text class="mt-guide" x="522" y="90" text-anchor="end">AI guide</text>
+</g></svg>
+<figcaption class="mtn-legend">
+<p><b>North face.</b> The usual physics route: steep, and full of crevasses that a CS learner does not see coming.</p>
+<p><b>Summit.</b> The AI guide has climbed both faces, and it keeps pointing down the north one. One CS learner took its advice and now hangs in the “measure $Z_0Z_1$” crevasse.</p>
+<p><b>South face.</b> This guide’s route: longer and gentler, through circuits, matrices and bits, with a camp at the end of each part.</p>
+</figcaption>
+</figure>
+</div>
+</header>

@@ -1,0 +1,16 @@
+<figure class="viz wide" id="fig-product">
+<div class="ctl">
+<span class="seg" role="group" aria-label="Chain length"><button type="button" data-d="2" aria-pressed="false">$d = 2$</button><button type="button" data-d="3" aria-pressed="true">$3$</button><button type="button" data-d="4" aria-pressed="false">$4$</button><button type="button" data-d="5" aria-pressed="false">$5$</button></span>
+<span class="seg" role="group" aria-label="Chain type"><button type="button" data-cyc="0" aria-pressed="true">Open chains</button><button type="button" data-cyc="1" aria-pressed="false">Cyclic chains</button></span>
+</div>
+<div class="ctl">
+<span class="seg" role="group" aria-label="Kind of flip"><button type="button" data-mode="x" aria-pressed="true">Flip bits ($X$)</button><button type="button" data-mode="z" aria-pressed="false">Flip signs ($Z$)</button></span>
+<button type="button" data-act="lx">Logical bit flip</button>
+<button type="button" data-act="lz">Logical sign flip</button>
+<button type="button" data-act="clear">Clear</button>
+</div>
+<svg class="lat prod" role="img" aria-label="Surface code built as the product of two repetition-code chains"></svg>
+<p class="info" aria-live="polite">Point at any qubit or check to see the pair it comes from.</p>
+<p class="status" aria-live="polite"></p>
+<figcaption>The surface code as the product of two repetition codes: chain 1 runs along the top and chain 2 down the left, with dots for bits and small squares for checks. Bit $\times$ bit and check $\times$ check give qubits, bit $\times$ check gives a bit-parity check (red), and check $\times$ bit gives a phase-parity check (blue). <span class="key b"></span> Bit-flip chains can end on the red edges unseen, and <span class="key s"></span> sign-flip chains on the blue edges. Cyclic chains have no ends, so the patch closes into a torus.</figcaption>
+</figure>

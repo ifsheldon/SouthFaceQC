@@ -1,0 +1,7 @@
+<aside class="note" aria-label="Side note: the classical repetition code">
+<p class="nl"><span>Side note</span>The classical repetition code, in brief</p>
+<p>To send one bit through a channel that sometimes flips bits, send it three times: 0 becomes 000 and 1 becomes 111. The receiver takes a majority vote, so 010 is read as 0 and 110 as 1.</p>
+<p>One flip is always outvoted, but two flips fool the vote. If each bit flips independently with probability $p$, the vote fails with probability $3p^2(1-p) + p^3 \approx 3p^2$. For $p = 0.01$ that is about 0.0003 instead of 0.01.</p>
+<p>The same vote can be run with two parity checks. Number the bits 0, 1, 2 and let $c_0 = b_0 \xor b_1$ and $c_1 = b_1 \xor b_2$. Both are 0 on 000 and 111. After one flip the pair $(c_0, c_1)$ names the flipped bit: (1, 0) for bit 0, (1, 1) for bit 1 and (0, 1) for bit 2. This pair is the syndrome. It says where the flip is but not whether the data was 0 or 1, and the quantum version relies on exactly that.</p>
+<p>Coding theory writes this code as $[3, 1, 3]$: 3 bits sent, 1 bit of data, and the two valid strings differ in 3 places.</p>
+</aside>

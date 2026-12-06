@@ -1,0 +1,16 @@
+<figure class="viz wide" id="fig-product">
+<div class="ctl">
+<span class="seg" role="group" aria-label="链长"><button type="button" data-d="2" aria-pressed="false">$d = 2$</button><button type="button" data-d="3" aria-pressed="true">$3$</button><button type="button" data-d="4" aria-pressed="false">$4$</button><button type="button" data-d="5" aria-pressed="false">$5$</button></span>
+<span class="seg" role="group" aria-label="链的类型"><button type="button" data-cyc="0" aria-pressed="true">开放链</button><button type="button" data-cyc="1" aria-pressed="false">循环链</button></span>
+</div>
+<div class="ctl">
+<span class="seg" role="group" aria-label="翻转的种类"><button type="button" data-mode="x" aria-pressed="true">翻转比特（$X$）</button><button type="button" data-mode="z" aria-pressed="false">翻转符号（$Z$）</button></span>
+<button type="button" data-act="lx">逻辑比特翻转</button>
+<button type="button" data-act="lz">逻辑符号翻转</button>
+<button type="button" data-act="clear">清除</button>
+</div>
+<svg class="lat prod" role="img" aria-label="由两条重复码链的乘积构成的表面码"></svg>
+<p class="info" aria-live="polite">指向任意一个量子比特或校验，可以看到它来自哪一对。</p>
+<p class="status" aria-live="polite"></p>
+<figcaption>表面码是两个重复码的乘积：链 1 沿顶部横排，链 2 沿左侧竖排，圆点表示比特，小方块表示校验。比特 $\times$ 比特与校验 $\times$ 校验给出量子比特，比特 $\times$ 校验给出比特奇偶校验（红色），校验 $\times$ 比特给出相位奇偶校验（蓝色）。<span class="key b"></span>比特翻转链可以在红色边缘上悄然终止，<span class="key s"></span>符号翻转链则在蓝色边缘上。循环链没有端点，所以这块区域闭合成一个环面。</figcaption>
+</figure>

@@ -1,0 +1,11 @@
+<figure class="viz" id="fig-rep">
+<div class="rep" role="group" aria-label="三个量子比特和两个校验">
+<button type="button" class="qb" data-i="2" aria-pressed="false" aria-label="翻转量子比特 2">2</button>
+<span class="light" data-c="1" aria-hidden="true">$c_1$</span>
+<button type="button" class="qb" data-i="1" aria-pressed="false" aria-label="翻转量子比特 1">1</button>
+<span class="light" data-c="0" aria-hidden="true">$c_0$</span>
+<button type="button" class="qb" data-i="0" aria-pressed="false" aria-label="翻转量子比特 0">0</button>
+</div>
+<div class="out" aria-live="polite"></div>
+<figcaption>点击量子比特，翻转它的比特值。它们按 ket 的顺序排列，所以量子比特 0 在最右边。校验 $c_0$ 比较量子比特 0 和 1，校验 $c_1$ 比较量子比特 1 和 2，下表中对应的一行会亮起，并给出纠正方法。翻转两个量子比特，看看译码器怎样猜错。</figcaption>
+</figure>

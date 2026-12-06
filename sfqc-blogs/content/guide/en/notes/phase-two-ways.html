@@ -1,0 +1,18 @@
+<aside class="note" aria-label="Side note: two ways to draw the phase-parity check">
+<p class="nl"><span>Side note</span>Two ways to draw the phase-parity check</p>
+<p>The recipe above puts $H$ on each data qubit of the check, before and after the CNOTs. Papers and hardware usually draw a different circuit: $H$ only on the scratch qubit, and CNOTs pointing from the scratch onto the data. Step through to see that the two are the same circuit.</p>
+<div class="xform">
+<div class="circ"></div>
+<div class="xcaps" aria-live="polite">
+<p data-f="0"><b>1 of 4. The recipe from this step.</b> $H$ on qubits 0 and 1, a CNOT from each into the scratch qubit 2, which starts in $\ket{0}$, then $H$ on qubits 0 and 1 again.</p>
+<p data-f="1" hidden><b>2 of 4. Regroup.</b> $H$ on qubit 0 does not touch qubit 1 or its CNOT, so the gates can slide past each other. Each CNOT now sits between the two $H$ gates on its own data qubit (boxed).</p>
+<p data-f="2" hidden><b>3 of 4. Rewrite each box.</b> A CNOT with $H$ on both ends of its control equals the reversed CNOT with $H$ on both ends of the other qubit (why: below). So each box is now a CNOT from the scratch onto a data qubit, between two $H$ gates on the scratch. The two highlighted $H$ gates in the middle are next to each other.</p>
+<p data-f="3" hidden><b>4 of 4. They cancel, since $HH = I$.</b> What is left: $H$ turns the scratch's $\ket{0}$ into $\ket{+}$, two CNOTs point from the scratch onto qubits 0 and 1, and a last $H$ turns the scratch's $\pm$ value into a bit to read.</p>
+</div>
+<div class="ctl"><button type="button" data-act="prev">Previous</button><button type="button" data-act="next">Next</button><span class="dots" aria-hidden="true"></span></div>
+</div>
+<p><strong>Why the boxes can be rewritten.</strong> In the $\pm$ basis the two flips trade roles, as this step shows: $Z$ acts as NOT and $X$ only changes a sign. A CNOT applies $X$ to its target when the control is 1. If the target is $\ket{-}$, that $X$ only multiplies the branch where the control is 1 by $-1$, which is a $Z$ on the control, and $Z$ flips the control's $\pm$ value. If the target is $\ket{+}$, nothing happens. So in the $\pm$ basis the target decides and the control gets flipped: with $H$ on both ends of both qubits, a CNOT turns into the reversed CNOT,</p>
+<p class="neq">$H_0H_2\,\mathrm{CNOT}_{0\to 2}\,H_0H_2 = \mathrm{CNOT}_{2\to 0}.$</p>
+<p>Put one more $H_2$ on each end of both sides. Since $H_2H_2 = I$, this gives $H_0\,\mathrm{CNOT}_{0\to 2}\,H_0 = H_2\,\mathrm{CNOT}_{2\to 0}\,H_2$, which is frame 3.</p>
+<p><strong>Why hardware prefers the second form.</strong> The data qubits are touched only by the CNOTs and never leave the 0/1 basis, and each check needs two $H$ gates on its own scratch qubit instead of two on every data qubit it covers. Every gate on a data qubit is another chance to damage the data. The second form is also Step 7's Hadamard test with $C = X\otimes X$: there, the controlled gates are controlled-$X$, which is a CNOT from the scratch.</p>
+</aside>

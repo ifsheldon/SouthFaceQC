@@ -1,0 +1,23 @@
+<figure class="viz wide" id="fig-two">
+<div class="circ"></div>
+<div class="caps">
+<p data-f="0"><b>1/5 · $C = Z\otimes Z$ 的 Hadamard 测试：</b>$H$ 把暂存量子比特置于 $(\ket{0} + \ket{1})/\sqrt{2}$；受控门只在暂存位为 1 的分支里对数据施加 $Z\otimes Z$；第二个 $H$ 把两个分支相加或相减。</p>
+<p data-f="1" hidden><b>2/5 · 受控 $Z$ 对它的两个量子比特一视同仁：</b>它只把 $\ket{11}$ 乘以 $-1$，所以哪个量子比特都可以叫作控制位。把两端都画成圆点。</p>
+<p data-f="2" hidden><b>3/5 · 插入 $HH = I$：</b>位置在暂存线上两个受控 $Z$ 门之间（高亮处）。电路没有任何改变。</p>
+<p data-f="3" hidden><b>4/5 · 把每个受控 $Z$ 与两旁的 Hadamard 门归为一组：</b>在暂存量子比特上 $HZH = X$，所以每一组都是一个从数据量子比特指向暂存位的 CNOT。</p>
+<p data-f="4" hidden><b>5/5 · 第 3 步的电路：</b>两个 CNOT 把数据比特 XOR 进暂存位，且只读取暂存位。同一个电路，两种读法。</p>
+</div>
+<div class="ctl"><button type="button" data-act="prev">上一步</button><button type="button" data-act="next">下一步</button><span class="dots" aria-hidden="true"></span></div>
+<div class="split">
+<p class="lab">同一个校验，在纸上算：选一个校验和一个数据态 $\psi$。</p>
+<div class="ctl"><span class="seg" role="group" aria-label="校验"><button type="button" data-c="zz" aria-pressed="true">比特奇偶 $Z\otimes Z$</button><button type="button" data-c="xx" aria-pressed="false">相位奇偶 $X\otimes X$</button></span></div>
+<div class="ctl presets">
+<button type="button" data-s="0.6,0,0,0.8">$0.6\ket{00} + 0.8\ket{11}$</button>
+<button type="button" data-s="0.6,0.8,0,0">$0.6\ket{00} + 0.8\ket{01}$</button>
+<button type="button" data-s="0,0.70710678,0.70710678,0">$(\ket{01} + \ket{10})/\sqrt{2}$</button>
+<button type="button" data-s="0.5,0.5,0.5,0.5">四项相等</button>
+</div>
+<div class="out" aria-live="polite"></div>
+</div>
+<figcaption>上方：逐步查看从 Hadamard 测试到双 CNOT 电路的改写。下方：表格在纸上算出 $C\psi$，并把 $\psi$ 拆成 $C$ 保留的部分 $P_+\psi$ 和 $C$ 取负的部分 $P_-\psi$。两者长度的平方，恰好就是电路读出 0 或 1 的概率。</figcaption>
+</figure>

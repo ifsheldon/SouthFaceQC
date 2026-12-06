@@ -1,0 +1,25 @@
+<figure class="viz wide" id="fig-css">
+<div class="ctl presets">
+<button type="button" data-k="rep">Repetition code</button>
+<button type="button" data-k="c422">$[[4, 2, 2]]$</button>
+<button type="button" data-k="steane" aria-pressed="true">Steane</button>
+<button type="button" data-k="shor">Shor</button>
+<button type="button" data-k="surface">Planar surface, $d = 3$</button>
+<button type="button" data-k="toric">Toric, $L = 3$</button>
+<button type="button" data-k="broken">A broken pair</button>
+</div>
+<div class="cssg">
+<div class="scroll"><table class="mat ed" aria-label="Flips and check matrices; click a cell to toggle it"></table></div>
+<div><p class="lab">Shared qubits: $H_X H_Z^{\T}$, before mod 2</p><div class="scroll ovg"></div></div>
+</div>
+<div class="ctl edit">
+<button type="button" data-e="z+">Add bit-parity row</button>
+<button type="button" data-e="x+">Add phase-parity row</button>
+<button type="button" data-e="z-">Remove bit-parity row</button>
+<button type="button" data-e="x-">Remove phase-parity row</button>
+<button type="button" data-e="n+">Add qubit</button>
+<button type="button" data-e="n-">Remove qubit</button>
+</div>
+<div class="out" aria-live="polite"></div>
+<figcaption>Pick a code, or click cells to edit it. Columns are qubits 0, 1, 2, and so on, and rows are counted from 0 as well. The “Shared qubits” grid counts the qubits that each phase-parity row of $H_X$ (grid rows) shares with each bit-parity row of $H_Z$ (grid columns); the pair is a CSS code only when every count is even. Click the two top rows to place bit flips and sign flips and read their syndromes.</figcaption>
+</figure>

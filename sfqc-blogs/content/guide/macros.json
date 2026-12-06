@@ -1,0 +1,10 @@
+{
+  "\\xor": "\\mathbin{\\mathrm{XOR}}",
+  "\\T": "{\\mathsf T}",
+  "\\rank": "\\operatorname{rank}",
+  "\\Span": "\\operatorname{span}",
+  "\\abs": "\\lvert #1\\rvert",
+  "\\norm": "\\lVert #1\\rVert",
+  "\\smat": "\\left(\\begin{smallmatrix}#1\\end{smallmatrix}\\right)",
+  "\\ketbra": "\\lvert #1\\rangle\\langle #2\\rvert"
+}

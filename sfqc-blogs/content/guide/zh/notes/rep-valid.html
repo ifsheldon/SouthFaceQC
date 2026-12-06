@@ -1,0 +1,44 @@
+<aside class="note" aria-label="旁注：“合法”是什么意思">
+<p class="nl"><span>旁注</span>“合法”是什么意思</p>
+<div class="cube-row">
+<figure class="cube-fig">
+<svg class="cube" viewBox="0 0 250 214" role="img" aria-labelledby="cube-cap">
+<line x1="160" y1="185" x2="160" y2="75" class="e"/>
+<line x1="160" y1="185" x2="215" y2="140" class="e"/>
+<line x1="40" y1="75" x2="160" y2="75" class="e"/>
+<line x1="40" y1="75" x2="95" y2="30" class="e"/>
+<line x1="95" y1="140" x2="215" y2="140" class="e"/>
+<line x1="95" y1="140" x2="95" y2="30" class="e"/>
+<line x1="40" y1="185" x2="160" y2="185" class="e k"/>
+<line x1="40" y1="185" x2="40" y2="75" class="e k"/>
+<line x1="40" y1="185" x2="95" y2="140" class="e k"/>
+<line x1="160" y1="75" x2="215" y2="30" class="e k"/>
+<line x1="215" y1="140" x2="215" y2="30" class="e k"/>
+<line x1="95" y1="30" x2="215" y2="30" class="e k"/>
+<circle cx="40" cy="185" r="7" class="v k"/>
+<text x="40" y="205" text-anchor="middle" class="k">000</text>
+<circle cx="160" cy="185" r="5" class="v"/>
+<text x="160" y="205" text-anchor="middle" class="">100</text>
+<circle cx="40" cy="75" r="5" class="v"/>
+<text x="30" y="79" text-anchor="end" class="">010</text>
+<circle cx="160" cy="75" r="5" class="v"/>
+<text x="167" y="94" text-anchor="start" class="">110</text>
+<circle cx="95" cy="140" r="5" class="v"/>
+<text x="105" y="129" text-anchor="start" class="">001</text>
+<circle cx="215" cy="140" r="5" class="v"/>
+<text x="224" y="144" text-anchor="start" class="">101</text>
+<circle cx="95" cy="30" r="5" class="v"/>
+<text x="95" y="19" text-anchor="middle" class="">011</text>
+<circle cx="215" cy="30" r="7" class="v k"/>
+<text x="215" y="19" text-anchor="middle" class="k">111</text>
+</svg>
+<figcaption id="cube-cap" class="cube-cap">8 个三比特串是立方体的 8 个顶点，相邻顶点只差一个比特。实心顶点是码字，红色的边把每个不合法的串连到离它最近的码字。</figcaption>
+</figure>
+<div>
+<p>一个码，就是选定哪些串可以发送。选中的串是<dfn>合法的</dfn>，即码字。发送方只发送合法的串，所以收到任何别的串，就证明出了错。</p>
+<p>三个比特共有 8 个串。重复码只允许其中 2 个，000 和 111，其余 6 个都不合法。每个不合法的串都恰好与一个码字相差一次翻转，所以投票能把它修好。两个码字相差三次翻转，这就是码距。</p>
+</div>
+</div>
+<p>校验给 001 和 110 相同的校正子 (1, 0)：校正子指出的是翻转的位置，而不是数据。</p>
+<p>对量子比特而言，合法意味着每个分支都是合法的串，例如任意 $a$、$b$ 下的 $a\ket{000} + b\ket{111}$。这时每个校验都必然读出 0。量子比特 0 翻转之后，两个分支变成 001 和 110，都不合法，校验读出的就是 (1, 0)。</p>
+</aside>

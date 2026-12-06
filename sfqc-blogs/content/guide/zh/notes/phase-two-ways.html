@@ -1,0 +1,18 @@
+<aside class="note" aria-label="旁注：相位奇偶校验的两种画法">
+<p class="nl"><span>旁注</span>相位奇偶校验的两种画法</p>
+<p>上面的配方，是在校验涉及的每个数据量子比特上，CNOT 前后各放一个 $H$。论文和硬件通常画的是另一种电路：只在暂存量子比特上放 $H$，CNOT 则从暂存位指向数据。逐步看下去，就会发现两者是同一个电路。</p>
+<div class="xform">
+<div class="circ"></div>
+<div class="xcaps" aria-live="polite">
+<p data-f="0"><b>1/4 · 本步的配方：</b>在量子比特 0 和 1 上加 $H$，从每个量子比特各接一个 CNOT 到初始为 $\ket{0}$ 的暂存量子比特 2，再在量子比特 0 和 1 上加 $H$。</p>
+<p data-f="1" hidden><b>2/4 · 重新分组：</b>量子比特 0 上的 $H$ 不碰量子比特 1，也不碰它的 CNOT，所以这些门可以互换次序。现在每个 CNOT 都夹在它自己那个数据量子比特上的两个 $H$ 之间（方框内）。</p>
+<p data-f="2" hidden><b>3/4 · 改写每个方框：</b>控制位两侧各夹一个 $H$ 的 CNOT，等于方向反过来、在另一个量子比特两侧各夹一个 $H$ 的 CNOT（原因见下文）。于是每个方框都变成一个从暂存位指向数据量子比特的 CNOT，夹在暂存位上的两个 $H$ 之间。中间高亮的两个 $H$ 门紧挨在一起。</p>
+<p data-f="3" hidden><b>4/4 · 因为 $HH = I$，它们相互抵消：</b>剩下的电路里，$H$ 把暂存位的 $\ket{0}$ 变成 $\ket{+}$，两个 CNOT 从暂存位指向量子比特 0 和 1，最后一个 $H$ 把暂存位的 $\pm$ 值变成一个可以读取的比特。</p>
+</div>
+<div class="ctl"><button type="button" data-act="prev">上一步</button><button type="button" data-act="next">下一步</button><span class="dots" aria-hidden="true"></span></div>
+</div>
+<p><strong>方框为何可以改写：</strong>如本步所示，在 $\pm$ 基下两种翻转角色互换：$Z$ 起 NOT 的作用，$X$ 只改变符号。CNOT 在控制位为 1 时对目标位施加 $X$。如果目标位是 $\ket{-}$，这个 $X$ 只是把控制位为 1 的分支乘以 $-1$，相当于在控制位上施加 $Z$，而 $Z$ 会翻转控制位的 $\pm$ 值。如果目标位是 $\ket{+}$，则什么也不发生。所以在 $\pm$ 基下，是目标位做决定，控制位被翻转：两个量子比特两端都加上 $H$，CNOT 就变成了反方向的 CNOT，</p>
+<p class="neq">$H_0H_2\,\mathrm{CNOT}_{0\to 2}\,H_0H_2 = \mathrm{CNOT}_{2\to 0}.$</p>
+<p>在等式两边的首尾再各乘一个 $H_2$。由于 $H_2H_2 = I$，这就得到 $H_0\,\mathrm{CNOT}_{0\to 2}\,H_0 = H_2\,\mathrm{CNOT}_{2\to 0}\,H_2$，也就是第 3 帧。</p>
+<p><strong>硬件为何偏爱第二种形式：</strong>数据量子比特只被 CNOT 触及，从不离开 0/1 基；每个校验只需在自己的暂存量子比特上用两个 $H$，而不必在它覆盖的每个数据量子比特上各用两个。数据量子比特上每多一个门，就多一次损伤数据的机会。第二种形式也正是第 7 步中 $C = X\otimes X$ 的 Hadamard 测试：在那里，受控门是受控 $X$，也就是一个从暂存位出发的 CNOT。</p>
+</aside>

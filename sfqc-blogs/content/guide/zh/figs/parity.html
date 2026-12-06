@@ -1,0 +1,26 @@
+<figure class="viz" id="fig-parity">
+<div class="cols">
+<div>
+<div class="circ"></div>
+<p class="lab">数据态 $\psi$（已缩放至长度 1）</p>
+<div class="ctl presets">
+<button type="button" data-p="0.6,0,0,0.8">$0.6\ket{00} + 0.8\ket{11}$</button>
+<button type="button" data-p="0,1,0,0">$\ket{01}$</button>
+<button type="button" data-p="0.6,0.8,0,0">$0.6\ket{00} + 0.8\ket{01}$</button>
+<button type="button" data-p="0.5,0.5,0.5,0.5">四项相等</button>
+</div>
+<div class="sl4">
+<label><span>$\alpha_{00}$</span><input type="range" min="-1" max="1" step="0.01" value="0.6" aria-label="|00⟩ 的振幅"><output class="av">0.60</output></label>
+<label><span>$\alpha_{01}$</span><input type="range" min="-1" max="1" step="0.01" value="0" aria-label="|01⟩ 的振幅"><output class="av">0.00</output></label>
+<label><span>$\alpha_{10}$</span><input type="range" min="-1" max="1" step="0.01" value="0" aria-label="|10⟩ 的振幅"><output class="av">0.00</output></label>
+<label><span>$\alpha_{11}$</span><input type="range" min="-1" max="1" step="0.01" value="0.8" aria-label="|11⟩ 的振幅"><output class="av">0.80</output></label>
+</div>
+</div>
+<div>
+<div class="out" aria-live="polite"></div>
+<div class="ctl"><button type="button" data-act="read">读取暂存量子比特</button></div>
+<p class="res" aria-live="polite"></p>
+</div>
+</div>
+<figcaption>动手试试。用预设或滑块设定数据态。经过两个 CNOT 之后，数据的每个分支都在暂存量子比特里带上了自己的奇偶性；读取暂存位，只留下标记相符的那些分支。只由偶分支组成的态，比如第一个预设，每次都读出 0，从不受扰动。</figcaption>
+</figure>

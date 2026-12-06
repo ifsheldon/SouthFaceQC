@@ -1,0 +1,26 @@
+<figure class="viz" id="fig-parity">
+<div class="cols">
+<div>
+<div class="circ"></div>
+<p class="lab">Data state $\psi$ (rescaled to length 1)</p>
+<div class="ctl presets">
+<button type="button" data-p="0.6,0,0,0.8">$0.6\ket{00} + 0.8\ket{11}$</button>
+<button type="button" data-p="0,1,0,0">$\ket{01}$</button>
+<button type="button" data-p="0.6,0.8,0,0">$0.6\ket{00} + 0.8\ket{01}$</button>
+<button type="button" data-p="0.5,0.5,0.5,0.5">all four equal</button>
+</div>
+<div class="sl4">
+<label><span>$\alpha_{00}$</span><input type="range" min="-1" max="1" step="0.01" value="0.6" aria-label="amplitude of |00⟩"><output class="av">0.60</output></label>
+<label><span>$\alpha_{01}$</span><input type="range" min="-1" max="1" step="0.01" value="0" aria-label="amplitude of |01⟩"><output class="av">0.00</output></label>
+<label><span>$\alpha_{10}$</span><input type="range" min="-1" max="1" step="0.01" value="0" aria-label="amplitude of |10⟩"><output class="av">0.00</output></label>
+<label><span>$\alpha_{11}$</span><input type="range" min="-1" max="1" step="0.01" value="0.8" aria-label="amplitude of |11⟩"><output class="av">0.80</output></label>
+</div>
+</div>
+<div>
+<div class="out" aria-live="polite"></div>
+<div class="ctl"><button type="button" data-act="read">Read the scratch qubit</button></div>
+<p class="res" aria-live="polite"></p>
+</div>
+</div>
+<figcaption>Try it. Set the data state with a preset or the sliders. After the two CNOTs every branch of the data carries its own parity in the scratch qubit, and reading the scratch keeps only the branches whose tag matches. A state made only of even branches, like the first preset, reads 0 every time and is never disturbed.</figcaption>
+</figure>

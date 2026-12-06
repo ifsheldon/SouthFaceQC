@@ -1,0 +1,23 @@
+<figure class="viz wide" id="fig-two">
+<div class="circ"></div>
+<div class="caps">
+<p data-f="0"><b>1 of 5. The Hadamard test for $C = Z\otimes Z$.</b> $H$ puts the scratch qubit in $(\ket{0} + \ket{1})/\sqrt{2}$, the controlled gates apply $Z\otimes Z$ to the data only in the branch where the scratch is 1, and the second $H$ adds or subtracts the two branches.</p>
+<p data-f="1" hidden><b>2 of 5. A controlled-$Z$ treats its two qubits alike.</b> It only multiplies $\ket{11}$ by $-1$, so either qubit can be called the control. Draw both ends as dots.</p>
+<p data-f="2" hidden><b>3 of 5. Insert $HH = I$</b> on the scratch wire between the two controlled-$Z$ gates (highlighted). This changes nothing.</p>
+<p data-f="3" hidden><b>4 of 5. Group each controlled-$Z$ with the Hadamards beside it.</b> On the scratch qubit $HZH = X$, so each group is a CNOT from a data qubit onto the scratch.</p>
+<p data-f="4" hidden><b>5 of 5. Step 3’s circuit.</b> Two CNOTs XOR the data bits into the scratch, and only the scratch is read. One circuit, two readings.</p>
+</div>
+<div class="ctl"><button type="button" data-act="prev">Previous</button><button type="button" data-act="next">Next</button><span class="dots" aria-hidden="true"></span></div>
+<div class="split">
+<p class="lab">The same check on paper: pick a check and a data state $\psi$.</p>
+<div class="ctl"><span class="seg" role="group" aria-label="Check"><button type="button" data-c="zz" aria-pressed="true">Bit parity $Z\otimes Z$</button><button type="button" data-c="xx" aria-pressed="false">Phase parity $X\otimes X$</button></span></div>
+<div class="ctl presets">
+<button type="button" data-s="0.6,0,0,0.8">$0.6\ket{00} + 0.8\ket{11}$</button>
+<button type="button" data-s="0.6,0.8,0,0">$0.6\ket{00} + 0.8\ket{01}$</button>
+<button type="button" data-s="0,0.70710678,0.70710678,0">$(\ket{01} + \ket{10})/\sqrt{2}$</button>
+<button type="button" data-s="0.5,0.5,0.5,0.5">all four equal</button>
+</div>
+<div class="out" aria-live="polite"></div>
+</div>
+<figcaption>Top: step through the rewrite from the Hadamard test to the two-CNOT circuit. Bottom: the table computes $C\psi$ on paper and splits $\psi$ into the part $P_+\psi$ that $C$ keeps and the part $P_-\psi$ that $C$ negates. Their squared lengths are exactly the probabilities that the circuit reads 0 or 1.</figcaption>
+</figure>

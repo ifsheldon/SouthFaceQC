@@ -1,0 +1,37 @@
+/* Tailwind without its preflight reset: the guide's own rules set the page up, and the prose, figures and KaTeX
+   output keep their designed look. KaTeX's stylesheet and the guide's rules share one layer, KaTeX first, as they
+   were in the single-file page, so they rank against each other by specificity and order alone. Utilities (the page
+   chrome in components/guide) come last and win. */
+@layer theme, guide, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "katex/dist/katex.min.css" layer(guide);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./guide.css";
+
+@source "../components";
+@source "../app";
+
+@theme {
+  /* the guide's layout steps (style notes in guide.css, "adaptive layout") */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 600px;
+  --breakpoint-hero: 900px;
+  --breakpoint-wide: 1100px;
+  --breakpoint-margin: 1400px;
+  --breakpoint-xl: 1800px;
+  --breakpoint-2xl: 2200px;
+}
+
+/* colour and type tokens, defined in guide.css; light-dark() follows the Light / Dark switch */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-fig: var(--fig);
+  --color-band: var(--band);
+  --color-sun: var(--sun);
+  --font-sans: var(--sans);
+  --font-disp: var(--disp);
+  --font-mono: var(--mono);
+}

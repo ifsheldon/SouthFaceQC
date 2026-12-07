@@ -243,19 +243,23 @@ $$\begin{aligned} U\psi = \psi: &\quad \tfrac{1}{\sqrt{2}}\big(\ket{0}\psi + \ke
 
 As in Step 3, the scratch qubit is written first. In both cases the data ends where it started, and $U$'s sign now sits on the scratch qubit, where a second $H$ turns it into the reading 0 or 1. This move is called <dfn>phase kickback</dfn> [@cleve98].
 
-**The gate that signs one answer.** So the circuit needs a gate that leaves the states with one answer alone and multiplies the states with the other answer by $-1$. For bit parity, that gate is
+**The gate that signs one answer.** So the circuit needs a gate that leaves the states with one answer alone and multiplies the states with the other answer <mark>by $-1$</mark>. For bit parity, that gate is
 
 $$C = P_{\text{even}} - P_{\text{odd}}, \qquad C\psi = \psi_{\text{even}} - \psi_{\text{odd}}.$$
 
 For any two-answer question, write $P_+$ for the projector onto the states that read 0, which $C$ leaves alone, and $P_-$ for the projector onto the states that read 1, which $C$ multiplies by $-1$. Then $C = P_+ - P_-$. The subscript is the sign that $C$ gives those states. It does not refer to the state $\ket{+}$, although for the $\pm$ question below the two happen to coincide.
 
-Now run the kickback circuit with $C$ as $U$, on a data state $\psi$ that has both parts. After the controlled-$C$ the state is $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$. The second $H$ sends $\ket{0}$ to $(\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{1}$ to $(\ket{0} - \ket{1})/\sqrt{2}$, so the state becomes
+Now run the kickback circuit with $C$ as $U$, on a data state $\psi$ that has both parts. After the controlled-$C$ the state is $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$. The second $H$ then acts on the scratch qubit, and the state becomes
 
-$$\begin{aligned} &\ket{0}\,\tfrac12(\psi + C\psi) + \ket{1}\,\tfrac12(\psi - C\psi) \\ &\quad \text{(because } \psi = P_+\psi + P_-\psi \text{, } C\psi = P_+\psi - P_-\psi\text{)} \\ &= \ket{0}\,P_+\psi + \ket{1}\,P_-\psi. \end{aligned}$$
+$$\begin{aligned} &\tfrac{1}{\sqrt2}\big(H\ket{0}\,\psi + H\ket{1}\,C\psi\big) \\ &= \tfrac12\big(\ket{0}\psi + \ket{1}\psi + \ket{0}C\psi - \ket{1}C\psi\big) \\ &\quad \text{(collect the } \ket{0} \text{ terms and the } \ket{1} \text{ terms)} \\ &= \ket{0}\,\tfrac12(\psi + C\psi) + \ket{1}\,\tfrac12(\psi - C\psi) \\ &\quad \text{(because } \psi = P_+\psi + P_-\psi \text{, } C\psi = P_+\psi - P_-\psi\text{)} \\ &= \ket{0}\,P_+\psi + \ket{1}\,P_-\psi. \end{aligned}$$
 
 Reading the scratch qubit now gives 0 with probability $\norm{P_+\psi}^2$ and leaves $P_+\psi$, rescaled: exactly the projection above. So the two descriptions fit together. $C$ is the gate that the circuit runs to ask the question, and $P_+$ and $P_-$ describe what the answer does to the data. This circuit is called the <dfn>Hadamard test</dfn> [@kitaev95].
 
-**Why $-1$ and not another number.** Leaving one group alone is the simplest choice. Suppose $C$ multiplied the other group by some number $\lambda$ instead of $-1$. For a data state in that group, the scratch qubit would end the kickback in $(\ket{0} + \lambda\ket{1})/\sqrt{2}$. The second $H$ turns $\ket{+}$ into $\ket{0}$, so the first group reads 0 every time. For the second group to read 1 every time, its scratch state must be the one that $H$ turns into $\ket{1}$, which is $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$. So $\lambda = -1$.
+**Why $-1$ and not another number.** Leaving one group alone is the simplest choice. Suppose $C$ multiplied the other group by some number $\lambda$, so that $C\psi = P_+\psi + \lambda P_-\psi$. Redo the last step of the derivation above with this $C$:
+
+$$\begin{aligned} \tfrac12(\psi + C\psi) &= \tfrac12\big(P_+\psi + P_-\psi + P_+\psi + \lambda P_-\psi\big) \\ &= P_+\psi + \tfrac{1+\lambda}{2}\,P_-\psi, \\ \tfrac12(\psi - C\psi) &= \tfrac12\big(P_+\psi + P_-\psi - P_+\psi - \lambda P_-\psi\big) \\ &= \tfrac{1-\lambda}{2}\,P_-\psi. \end{aligned}$$
+
+Look at what this does to a state whose answer is 1, such as $\ket{01}$ for the bit-parity check. It has $P_+\psi = 0$ and $P_-\psi = \psi$, so the test leaves $\ket{0}\,\tfrac{1+\lambda}{2}\psi + \ket{1}\,\tfrac{1-\lambda}{2}\psi$. With $\lambda = -1$ this is $\ket{1}\psi$: the scratch qubit reads 1 every time, and the flip is detected. With $\lambda = 2$ it is $\tfrac32\ket{0}\psi - \tfrac12\ket{1}\psi$. Now the scratch qubit can read 0, so the check sometimes reports answer 0 for a state whose answer is 1, and the flip goes unnoticed. (The squared lengths $\tfrac94$ and $\tfrac14$ do not even add up to 1, because such a $C$ is not a gate at all; the side note explains why.) Any $\lambda \ne -1$ has the same problem. The term $\tfrac{1+\lambda}{2}P_-\psi$ rides along with reading 0, so reading 0 no longer means "answer 0", and after reading 0 the data still holds a piece of $P_-\psi$ instead of being projected. Only $1 + \lambda = 0$ removes that term, so $\lambda = -1$. Then $\tfrac{1-\lambda}{2} = 1$, and reading 1 leaves exactly $P_-\psi$.
 
 **The matrices.** Column $j$ of a matrix is where it sends the $j$-th basis state. For bit parity, $C$ keeps the even basis states and negates the odd ones, so
 

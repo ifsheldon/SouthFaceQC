@@ -243,19 +243,23 @@ $$\begin{aligned} U\psi = \psi: &\quad \tfrac{1}{\sqrt{2}}\big(\ket{0}\psi + \ke
 
 和第 3 步一样，暂存量子比特写在最前面。两种情形下，数据都保持原样，而 $U$ 的符号如今落到了暂存量子比特上，再做一个 $H$，就成了读数 0 或 1。这一手法叫作<dfn>相位反冲</dfn> [@cleve98]。
 
-**为一个答案标上符号的门：** 所以电路需要这样一个门：给出一种答案的态原样不变，给出另一种答案的态乘以 $-1$。对比特奇偶性，这个门是
+**为一个答案标上符号的门：** 所以电路需要这样一个门：给出一种答案的态原样不变，给出另一种答案的态<mark>乘以 $-1$</mark>。对比特奇偶性，这个门是
 
 $$C = P_{\text{even}} - P_{\text{odd}}, \qquad C\psi = \psi_{\text{even}} - \psi_{\text{odd}}.$$
 
 对任意二选一的问题，记 $P_+$ 为到读出 0 的态上的投影算子，$C$ 让这些态不变；记 $P_-$ 为到读出 1 的态上的投影算子，$C$ 把这些态乘以 $-1$。于是 $C = P_+ - P_-$。下标是 $C$ 给这些态的符号，与态 $\ket{+}$ 无关；只是在下面的 $\pm$ 问题里，两者恰好重合。
 
-现在拿 $C$ 当作 $U$ 运行反冲电路，但这次数据态 $\psi$ 两部分都有。受控 $C$ 之后，态是 $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$。第二个 $H$ 把 $\ket{0}$ 变成 $(\ket{0} + \ket{1})/\sqrt{2}$，把 $\ket{1}$ 变成 $(\ket{0} - \ket{1})/\sqrt{2}$，于是态变为
+现在拿 $C$ 当作 $U$ 运行反冲电路，但这次数据态 $\psi$ 两部分都有。受控 $C$ 之后，态是 $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$。接着第二个 $H$ 作用在暂存量子比特上，态变为
 
-$$\begin{aligned} &\ket{0}\,\tfrac12(\psi + C\psi) + \ket{1}\,\tfrac12(\psi - C\psi) \\ &\quad \text{（因为 } \psi = P_+\psi + P_-\psi \text{，} C\psi = P_+\psi - P_-\psi\text{）} \\ &= \ket{0}\,P_+\psi + \ket{1}\,P_-\psi. \end{aligned}$$
+$$\begin{aligned} &\tfrac{1}{\sqrt2}\big(H\ket{0}\,\psi + H\ket{1}\,C\psi\big) \\ &= \tfrac12\big(\ket{0}\psi + \ket{1}\psi + \ket{0}C\psi - \ket{1}C\psi\big) \\ &\quad \text{（把 } \ket{0} \text{ 项和 } \ket{1} \text{ 项分别合并）} \\ &= \ket{0}\,\tfrac12(\psi + C\psi) + \ket{1}\,\tfrac12(\psi - C\psi) \\ &\quad \text{（因为 } \psi = P_+\psi + P_-\psi \text{，} C\psi = P_+\psi - P_-\psi\text{）} \\ &= \ket{0}\,P_+\psi + \ket{1}\,P_-\psi. \end{aligned}$$
 
 这时读暂存量子比特，以概率 $\norm{P_+\psi}^2$ 得到 0，留下 $P_+\psi$（重新归一化）：恰好就是上面的投影。两种描述严丝合缝：$C$ 是电路为了提这个问题而运行的门，$P_+$ 和 $P_-$ 描述答案对数据的影响。这个电路叫作<dfn>Hadamard 测试</dfn> [@kitaev95]。
 
-**为何是 $-1$，而不是别的数：** 让一组保持不变，是最简单的选择。假设 $C$ 把另一组乘以某个数 $\lambda$，而不是 $-1$。对这一组里的数据态，反冲结束时暂存量子比特处于 $(\ket{0} + \lambda\ket{1})/\sqrt{2}$。第二个 $H$ 把 $\ket{+}$ 变成 $\ket{0}$，所以第一组每次都读出 0。要让第二组每次都读出 1，它的暂存态必须是被 $H$ 变成 $\ket{1}$ 的那个态，即 $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$。所以 $\lambda = -1$。
+**为何是 $-1$，而不是别的数：** 让一组保持不变，是最简单的选择。假设 $C$ 把另一组乘以某个数 $\lambda$，即 $C\psi = P_+\psi + \lambda P_-\psi$。用这个 $C$ 重做上面推导的最后一步：
+
+$$\begin{aligned} \tfrac12(\psi + C\psi) &= \tfrac12\big(P_+\psi + P_-\psi + P_+\psi + \lambda P_-\psi\big) \\ &= P_+\psi + \tfrac{1+\lambda}{2}\,P_-\psi, \\ \tfrac12(\psi - C\psi) &= \tfrac12\big(P_+\psi + P_-\psi - P_+\psi - \lambda P_-\psi\big) \\ &= \tfrac{1-\lambda}{2}\,P_-\psi. \end{aligned}$$
+
+看看这对答案为 1 的态意味着什么，比如比特奇偶校验下的 $\ket{01}$。它满足 $P_+\psi = 0$，$P_-\psi = \psi$，所以测试之后的态是 $\ket{0}\,\tfrac{1+\lambda}{2}\psi + \ket{1}\,\tfrac{1-\lambda}{2}\psi$。取 $\lambda = -1$，这就是 $\ket{1}\psi$：暂存量子比特每次都读出 1，翻转被探测到。取 $\lambda = 2$，它是 $\tfrac32\ket{0}\psi - \tfrac12\ket{1}\psi$。这时暂存量子比特可能读出 0，于是校验有时会把答案为 1 的态报告成答案 0，翻转就漏掉了。（两个系数的平方 $\tfrac94$ 和 $\tfrac14$ 加起来甚至不是 1，因为这样的 $C$ 根本不是门，旁注里解释了原因。）任何 $\lambda \ne -1$ 都有同样的问题：$\tfrac{1+\lambda}{2}P_-\psi$ 这一项混进了读数 0 的那一支，于是读出 0 不再意味着“答案是 0”，读出 0 之后数据里也仍留着一部分 $P_-\psi$，并没有被投影。只有 $1 + \lambda = 0$ 能消去这一项，所以 $\lambda = -1$。这时 $\tfrac{1-\lambda}{2} = 1$，读出 1 恰好留下 $P_-\psi$。
 
 **矩阵：** 矩阵的第 $j$ 列，就是它把第 $j$ 个基矢送到哪里。对比特奇偶性，$C$ 保留偶数基矢、给奇数基矢取负，所以
 

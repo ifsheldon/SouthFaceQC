@@ -183,7 +183,7 @@ export function buildGuide(lang: Lang): Guide {
     "rep-note": ["<p><strong>问题：</strong>在不获知 ", "<p><strong>Problem.</strong> Find and undo a bit flip"],
     codewords: ["<p><strong>码字：</strong>", "<p><strong>Codewords.</strong>"],
     phase: ["<p><strong>相位奇偶校验：</strong>", "<p><strong>The phase-parity check.</strong>"],
-    gate: ["让一组保持不变，是最简单的选择。", "Leaving one group alone is the simplest choice."],
+    gate: ["<p>看看这对答案为 1 的态", "<p>Look at what this does to a state whose answer is 1"],
     goal: ["<p><strong>回到目标：</strong>", "<p><strong>Back to the goal.</strong>"],
     htest: ["<p>现在拿 ", "<p>Now run the kickback circuit"],
     definite: ["<p><strong>确定的答案：</strong>", "<p><strong>Definite answers.</strong>"],

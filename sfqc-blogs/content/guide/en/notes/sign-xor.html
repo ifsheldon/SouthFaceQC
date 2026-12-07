@@ -1,0 +1,12 @@
+<aside class="note" aria-label="Side note: why a tensor product of checks is the XOR of answers">
+<p class="nl"><span>Side note</span>Why a tensor product of checks asks for the XOR</p>
+<p>The paragraph above starts from the XOR and arrives at $Z\otimes Z$. The same facts read the other way give a rule for any two checks:</p>
+<ol>
+<li><strong>A check stores its answer as a sign.</strong> $Z$ does not output a bit: it leaves $\ket{0}$ alone and turns $\ket{1}$ into $-\ket{1}$, so answer $x$ becomes the sign $(-1)^x$.</li>
+<li><strong>The signs are eigenvalues.</strong> $+1$ and $-1$ are $Z$’s eigenvalues, and the states with a definite answer are its eigenvectors (Step 8).</li>
+<li><strong>Eigenvalues bridge to the reading.</strong> The Hadamard test turns $+1$ into reading 0 and $-1$ into reading 1.</li>
+<li><strong>A tensor product multiplies eigenvalues.</strong> $Z\otimes Z$ gives $\ket{x_1x_0}$ the sign $(-1)^{x_1}(-1)^{x_0}$.</li>
+<li><strong>Multiplying signs is XOR of bits.</strong> $(-1)^a(-1)^b = (-1)^{a \xor b}$, so $Z\otimes Z$ asks for $x_0 \xor x_1$.</li>
+</ol>
+<p>So the tensor product of two checks asks for the XOR of their answers.</p>
+</aside>

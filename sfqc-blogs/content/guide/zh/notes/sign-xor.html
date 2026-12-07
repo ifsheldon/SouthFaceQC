@@ -1,0 +1,12 @@
+<aside class="note" aria-label="旁注：为什么校验的张量积问的是 XOR">
+<p class="nl"><span>旁注</span>为什么校验的张量积问的是 XOR</p>
+<p>上一段从 XOR 出发，推出了 $Z\otimes Z$。把同样的事实倒过来读，就得到一条适用于任意两个校验的规则：</p>
+<ol>
+<li><strong>校验用符号存放答案：</strong>$Z$ 并不输出一个比特，而是让 $\ket{0}$ 保持不变，把 $\ket{1}$ 变成 $-\ket{1}$，于是答案 $x$ 变成了符号 $(-1)^x$。</li>
+<li><strong>这些符号就是特征值：</strong>$+1$ 和 $-1$ 是 $Z$ 的特征值，答案确定的态就是它的特征向量（第 8 步）。</li>
+<li><strong>特征值连接着读数：</strong>Hadamard 测试把 $+1$ 变成读数 0，把 $-1$ 变成读数 1。</li>
+<li><strong>张量积把特征值相乘：</strong>$Z\otimes Z$ 给 $\ket{x_1x_0}$ 带上符号 $(-1)^{x_1}(-1)^{x_0}$。</li>
+<li><strong>符号相乘就是比特的 XOR：</strong>$(-1)^a(-1)^b = (-1)^{a \xor b}$，所以 $Z\otimes Z$ 问的是 $x_0 \xor x_1$。</li>
+</ol>
+<p>所以，两个校验的张量积，问的就是它们答案的 XOR。</p>
+</aside>

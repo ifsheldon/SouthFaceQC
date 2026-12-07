@@ -186,6 +186,7 @@ export function buildGuide(lang: Lang): Guide {
     gate: ["<p>看看这对答案为 1 的态", "<p>Look at what this does to a state whose answer is 1"],
     goal: ["<p><strong>回到目标：</strong>", "<p><strong>Back to the goal.</strong>"],
     htest: ["<p>现在拿 ", "<p>Now run the kickback circuit"],
+    signxor: ["<p>所以比特奇偶校验是 ", "<p>So the bit-parity check is "],
     definite: ["<p><strong>确定的答案：</strong>", "<p><strong>Definite answers.</strong>"],
     onebit: ["<p><strong>一次比特翻转：</strong>", "<p><strong>One bit flip.</strong>"],
     disc: ["<p>这个错误的 ", "<p>The error could have had any of infinitely many values"],
@@ -204,6 +205,7 @@ export function buildGuide(lang: Lang): Guide {
   after(AT.codewords, NOTE["rep-valid"]);
   after(AT.phase, NOTE["phase-two-ways"]);
   after(AT.gate, NOTE["gate-or-question"]);
+  after(AT.signxor, NOTE["sign-xor"], true); // Feng, 2026-12-07: the sign/eigenvalue/XOR logic chain
   after(AT.htest, NOTE["hadamard-test"], true); // Feng, 2026-12-07: show the Hadamard test circuit beside its derivation
   after(AT.goal, NOTE["flip-notation"]); // Feng, 2026-12-07: the X^e notation details go beside the text
   after(AT.definite, FIG.parity);

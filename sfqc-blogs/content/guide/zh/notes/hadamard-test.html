@@ -1,0 +1,12 @@
+<aside class="note" aria-label="旁注：Hadamard 测试的电路">
+<p class="nl"><span>旁注</span>Hadamard 测试的电路</p>
+<div class="htest"></div>
+<p>下面那条线是暂存量子比特，上面那条线代表全部数据量子比特，态为 $\psi$。标着 $C$ 的方框用竖线连到暂存线上的黑点，这就是受控 $C$：只在暂存位为 1 的分支里，对数据施加 $C$。最后一个方框读出暂存量子比特。</p>
+<p>从左往右看，暂存量子比特写在前面，每个门之后的态依次是：</p>
+<ul>
+<li>第一个 $H$ 之后：$\ket{+}\,\psi$；</li>
+<li>受控 $C$ 之后：$(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$；</li>
+<li>第二个 $H$ 之后：$\ket{0}\,P_+\psi + \ket{1}\,P_-\psi$。</li>
+</ul>
+<p>数据始终没有被读出。按读数不同，它最后变成 $P_+\psi$ 或 $P_-\psi$（重新归一化）。下文会看到，第 3 步的电路正是 $C = Z\otimes Z$ 时的这个电路。</p>
+</aside>

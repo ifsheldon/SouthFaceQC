@@ -247,7 +247,9 @@ As in Step 3, the scratch qubit is written first. In both cases the data ends wh
 
 $$C = P_{\text{even}} - P_{\text{odd}}, \qquad C\psi = \psi_{\text{even}} - \psi_{\text{odd}}.$$
 
-For any two-answer question, write $P_+$ for the projector onto the states that read 0, which $C$ leaves alone, and $P_-$ for the projector onto the states that read 1, which $C$ multiplies by $-1$. Then $C = P_+ - P_-$. The subscript is the sign that $C$ gives those states. It does not refer to the state $\ket{+}$, although for the $\pm$ question below the two happen to coincide. Now run the kickback circuit with $C$ as $U$, on a data state $\psi$ that has both parts. After the controlled-$C$ the state is $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$. The second $H$ sends $\ket{0}$ to $(\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{1}$ to $(\ket{0} - \ket{1})/\sqrt{2}$, so the state becomes
+For any two-answer question, write $P_+$ for the projector onto the states that read 0, which $C$ leaves alone, and $P_-$ for the projector onto the states that read 1, which $C$ multiplies by $-1$. Then $C = P_+ - P_-$. The subscript is the sign that $C$ gives those states. It does not refer to the state $\ket{+}$, although for the $\pm$ question below the two happen to coincide.
+
+Now run the kickback circuit with $C$ as $U$, on a data state $\psi$ that has both parts. After the controlled-$C$ the state is $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$. The second $H$ sends $\ket{0}$ to $(\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{1}$ to $(\ket{0} - \ket{1})/\sqrt{2}$, so the state becomes
 
 $$\begin{aligned} &\ket{0}\,\tfrac12(\psi + C\psi) + \ket{1}\,\tfrac12(\psi - C\psi) \\ &= \ket{0}\,P_+\psi + \ket{1}\,P_-\psi, \end{aligned}$$
 

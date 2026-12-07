@@ -1425,7 +1425,8 @@ LAYOUT: one reading column; figures and tables as wide as the text column; conte
   .doc .note p {
     margin: 0 0 12px;
   }
-  .note .enc {
+  .note .enc,
+  .note .htest {
     max-width: 300px;
     margin: 2px 0 6px;
   }
@@ -1616,7 +1617,8 @@ LAYOUT: one reading column; figures and tables as wide as the text column; conte
       max-width: 230px;
       margin: 0 auto;
     }
-    .doc.margins .note .enc {
+    .doc.margins .note .enc,
+    .doc.margins .note .htest {
       max-width: 280px;
     }
   }

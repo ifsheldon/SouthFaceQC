@@ -7,7 +7,7 @@ import MACROS from "@/content/guide/macros.json";
 import type { Lang } from "./i18n";
 
 type Katex = typeof katexType;
-type Gate = { t: "H" | "Z" | "c" | "x" | "m"; w: number; hl?: boolean };
+type Gate = { t: "H" | "Z" | "C" | "c" | "x" | "m"; w: number; hl?: boolean };
 type Box = [number, number, number, string];
 
 export function mountGuide(lang: Lang, doc: HTMLElement): () => void {
@@ -254,8 +254,8 @@ function run(lang: Lang, doc: HTMLElement, katex: Katex, env: Env) {
       for (const g of col) {
         const x = X(i);
         const y = Y(g.w);
-        if (g.t === "H" || g.t === "Z")
-          s += `<rect x="${x - 14}" y="${y - 14}" width="28" height="28" rx="5" class="cg${g.hl ? " hl" : ""}"/><text x="${x - 0.5}" y="${y + 6.5}" text-anchor="middle" class="ct">${g.t}</text>`;
+        if (g.t === "H" || g.t === "Z" || g.t === "C")
+          s += `<rect x="${x - 14}" y="${y - 14}" width="28" height="28" rx="5" class="cg${g.hl ? " hl" : ""}"/><text x="${x - 0.5}" y="${y + 6.5}" text-anchor="middle" class="ct"${g.t === "C" ? ' font-style="italic"' : ""}>${g.t}</text>`;
         else if (g.t === "c") s += `<circle cx="${x}" cy="${y}" r="5.5" class="cd"/>`;
         else if (g.t === "x")
           s += `<circle cx="${x}" cy="${y}" r="12" class="co"/><path d="M${x - 12} ${y}H${x + 12}M${x} ${y - 12}V${y + 12}" class="cw"/>`;
@@ -471,6 +471,31 @@ function run(lang: Lang, doc: HTMLElement, katex: Katex, env: Env) {
         {
           names: ["数据", '新 <tspan class="km">|0⟩</tspan>', '新 <tspan class="km">|0⟩</tspan>'],
           label: "编码电路：从数据量子比特 0 出发的两个 CNOT，分别指向新量子比特 1 和 2",
+        },
+      ),
+    );
+
+  /* ---------- Step 7 side note: the Hadamard test as a circuit (Feng, 2026-12-07) ---------- */
+  for (const el of $$(".note .htest", doc))
+    el.innerHTML = circuit(
+      [
+        [{ t: "H", w: 1 }],
+        [
+          { t: "C", w: 0 },
+          { t: "c", w: 1 },
+        ],
+        [{ t: "H", w: 1 }],
+        [{ t: "m", w: 1 }],
+      ],
+      L(
+        {
+          names: ['data <tspan class="km">ψ</tspan>', 'scratch <tspan class="km">|0⟩</tspan>'],
+          label:
+            "Hadamard test: H on the scratch qubit, controlled-C from the scratch onto the data, H on the scratch, then read the scratch",
+        },
+        {
+          names: ['数据 <tspan class="km">ψ</tspan>', '暂存 <tspan class="km">|0⟩</tspan>'],
+          label: "Hadamard 测试：对暂存量子比特做 H，以暂存位为控制对数据做受控 C，再对暂存位做 H，最后读出暂存位",
         },
       ),
     );

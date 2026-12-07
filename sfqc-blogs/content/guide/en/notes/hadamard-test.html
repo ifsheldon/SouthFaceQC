@@ -1,0 +1,12 @@
+<aside class="note" aria-label="Side note: the Hadamard test as a circuit">
+<p class="nl"><span>Side note</span>The Hadamard test as a circuit</p>
+<div class="htest"></div>
+<p>The bottom wire is the scratch qubit. The top wire stands for all the data qubits, in the state $\psi$. The box marked $C$, joined to a dot on the scratch wire, is the controlled-$C$: it applies $C$ to the data only in the branch where the scratch qubit is 1. The last box reads the scratch qubit.</p>
+<p>Reading from left to right, with the scratch qubit written first, the state after each gate is:</p>
+<ul>
+<li>after the first $H$: $\ket{+}\,\psi$;</li>
+<li>after the controlled-$C$: $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$;</li>
+<li>after the second $H$: $\ket{0}\,P_+\psi + \ket{1}\,P_-\psi$.</li>
+</ul>
+<p>The data is never read. It ends as $P_+\psi$ or $P_-\psi$, rescaled, depending on the reading. Further down, Step 3’s circuit turns out to be this circuit with $C = Z\otimes Z$.</p>
+</aside>

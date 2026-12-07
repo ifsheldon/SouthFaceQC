@@ -247,7 +247,9 @@ $$\begin{aligned} U\psi = \psi: &\quad \tfrac{1}{\sqrt{2}}\big(\ket{0}\psi + \ke
 
 $$C = P_{\text{even}} - P_{\text{odd}}, \qquad C\psi = \psi_{\text{even}} - \psi_{\text{odd}}.$$
 
-对任意二选一的问题，记 $P_+$ 为到读出 0 的态上的投影算子，$C$ 让这些态不变；记 $P_-$ 为到读出 1 的态上的投影算子，$C$ 把这些态乘以 $-1$。于是 $C = P_+ - P_-$。下标是 $C$ 给这些态的符号，与态 $\ket{+}$ 无关；只是在下面的 $\pm$ 问题里，两者恰好重合。现在拿 $C$ 当作 $U$ 运行反冲电路，但这次数据态 $\psi$ 两部分都有。受控 $C$ 之后，态是 $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$。第二个 $H$ 把 $\ket{0}$ 变成 $(\ket{0} + \ket{1})/\sqrt{2}$，把 $\ket{1}$ 变成 $(\ket{0} - \ket{1})/\sqrt{2}$，于是态变为
+对任意二选一的问题，记 $P_+$ 为到读出 0 的态上的投影算子，$C$ 让这些态不变；记 $P_-$ 为到读出 1 的态上的投影算子，$C$ 把这些态乘以 $-1$。于是 $C = P_+ - P_-$。下标是 $C$ 给这些态的符号，与态 $\ket{+}$ 无关；只是在下面的 $\pm$ 问题里，两者恰好重合。
+
+现在拿 $C$ 当作 $U$ 运行反冲电路，但这次数据态 $\psi$ 两部分都有。受控 $C$ 之后，态是 $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$。第二个 $H$ 把 $\ket{0}$ 变成 $(\ket{0} + \ket{1})/\sqrt{2}$，把 $\ket{1}$ 变成 $(\ket{0} - \ket{1})/\sqrt{2}$，于是态变为
 
 $$\begin{aligned} &\ket{0}\,\tfrac12(\psi + C\psi) + \ket{1}\,\tfrac12(\psi - C\psi) \\ &= \ket{0}\,P_+\psi + \ket{1}\,P_-\psi, \end{aligned}$$
 

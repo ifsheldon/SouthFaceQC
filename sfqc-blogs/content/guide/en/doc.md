@@ -98,11 +98,11 @@ Doing both gives $XZ$, which maps $\ket{0}$ to $\ket{1}$ and $\ket{1}$ to $-\ket
 
 $$\begin{aligned} \begin{pmatrix} p & q \\ r & s \end{pmatrix} = {} & \tfrac12(p+s)\,I + \tfrac12(p-s)\,Z \\ & + \tfrac12(q+r)\,X + \tfrac12 i(q-r)\,Y. \end{aligned}$$
 
-The same holds for $n$ qubits: the $4^n$ flip patterns, each read as a $2^n\times 2^n$ matrix (the tensor product of its letters), form a basis of all $2^n\times 2^n$ matrices. So any error $E$ on $n$ qubits can be written as
+The same holds for $n$ qubits: the $4^n$ flip patterns, each read as a $2^n\times 2^n$ matrix (the tensor product of its letters), form a basis of all $2^n\times 2^n$ matrices. So any error $E$ on $n$ qubits is a weighted sum of flip patterns. Let $P$ run over the flip patterns ($\underline{III}$, $\underline{IIX}$, $\underline{ZZI}$ and so on), and let the complex number $c_P$ be the weight of pattern $P$ in $E$. Then
 
-$$E = \sum_{P} c_P\,P,$$
+$$E = \sum_{P} c_P\,P.$$
 
-where $P$ runs over the flip patterns ($\underline{III}$, $\underline{IIX}$, $\underline{ZZI}$ and so on) and each $c_P$ is a complex number, the weight of pattern $P$ in $E$. For a typical error most weights are 0. For example, a small rotation of qubit 0 in a three-qubit register is $E = \cos\theta\,\underline{III} + i\sin\theta\,\underline{IIX}$: two patterns, with weights $c_{\underline{III}} = \cos\theta$ and $c_{\underline{IIX}} = i\sin\theta$, and every other weight 0. Step 5 follows this error through the checks.
+For a typical error most weights are 0. For example, a small rotation of qubit 0 in a three-qubit register is $E = \cos\theta\,\underline{III} + i\sin\theta\,\underline{IIX}$: two patterns, with weights $c_{\underline{III}} = \cos\theta$ and $c_{\underline{IIX}} = i\sin\theta$, and every other weight 0. Step 5 follows this error through the checks.
 
 **What this buys us.** If a code can find and undo every flip pattern in some set, it can also undo any error that is a weighted sum of those patterns. Step 5 shows why. From here on we design codes against flip patterns only. Realistic noise can also be random, a mixture of several possible errors, but each possibility is still a sum of flip patterns, so the same argument applies.
 
@@ -251,9 +251,9 @@ For any two-answer question, write $P_+$ for the projector onto the states that 
 
 Now run the kickback circuit with $C$ as $U$, on a data state $\psi$ that has both parts. After the controlled-$C$ the state is $(\ket{0}\psi + \ket{1}C\psi)/\sqrt{2}$. The second $H$ sends $\ket{0}$ to $(\ket{0} + \ket{1})/\sqrt{2}$ and $\ket{1}$ to $(\ket{0} - \ket{1})/\sqrt{2}$, so the state becomes
 
-$$\begin{aligned} &\ket{0}\,\tfrac12(\psi + C\psi) + \ket{1}\,\tfrac12(\psi - C\psi) \\ &= \ket{0}\,P_+\psi + \ket{1}\,P_-\psi, \end{aligned}$$
+$$\begin{aligned} &\ket{0}\,\tfrac12(\psi + C\psi) + \ket{1}\,\tfrac12(\psi - C\psi) \\ &\quad \text{(because } \psi = P_+\psi + P_-\psi \text{, } C\psi = P_+\psi - P_-\psi\text{)} \\ &= \ket{0}\,P_+\psi + \ket{1}\,P_-\psi. \end{aligned}$$
 
-because $\psi = P_+\psi + P_-\psi$ and $C\psi = P_+\psi - P_-\psi$. Reading the scratch qubit now gives 0 with probability $\norm{P_+\psi}^2$ and leaves $P_+\psi$, rescaled: exactly the projection above. So the two descriptions fit together. $C$ is the gate that the circuit runs to ask the question, and $P_+$ and $P_-$ describe what the answer does to the data. This circuit is called the <dfn>Hadamard test</dfn> [@kitaev95].
+Reading the scratch qubit now gives 0 with probability $\norm{P_+\psi}^2$ and leaves $P_+\psi$, rescaled: exactly the projection above. So the two descriptions fit together. $C$ is the gate that the circuit runs to ask the question, and $P_+$ and $P_-$ describe what the answer does to the data. This circuit is called the <dfn>Hadamard test</dfn> [@kitaev95].
 
 **Why $-1$ and not another number.** Leaving one group alone is the simplest choice. Suppose $C$ multiplied the other group by some number $\lambda$ instead of $-1$. For a data state in that group, the scratch qubit would end the kickback in $(\ket{0} + \lambda\ket{1})/\sqrt{2}$. The second $H$ turns $\ket{+}$ into $\ket{0}$, so the first group reads 0 every time. For the second group to read 1 every time, its scratch state must be the one that $H$ turns into $\ket{1}$, which is $\ket{-} = (\ket{0} - \ket{1})/\sqrt{2}$. So $\lambda = -1$.
 
@@ -294,11 +294,11 @@ So the bit-parity check is $Z\otimes Z$, written $Z_0Z_1$. The same argument in 
 
 On the left, Step 3's reading: two CNOTs XOR the data bits into the scratch qubit. On the right, Step 7's reading: the scratch qubit carries ψ and Z⊗Z·ψ in two branches, and the second H adds or subtracts them. Both circuits output the same bit, and only the scratch qubit is ever read.
 
-**Back to the goal.** For any state $\varphi$, $C\varphi = \varphi_{\text{even}} - \varphi_{\text{odd}}$. So $C\varphi = \varphi$ exactly when $\varphi$ has no odd part, and $C\varphi = -\varphi$ exactly when it has no even part. A code state $\psi$ reads 0, so $C\psi = \psi$. Now let bit flips hit it. Name the flipped qubits with a bit string $e = e_1e_0$, where $e_i = 1$ means “flip qubit $i$”, and write $X^{e}$ for the gate that does those flips. Flipping the bits where $e$ has a 1 is XOR with $e$, so $X^{e}\ket{x} = \ket{x \xor e}$. Recall that $f(x) = x_0 \xor x_1$ is the parity that the check computes (Step 3): the basis state $\ket{x}$ is even when $f(x) = 0$ and odd when $f(x) = 1$. XOR can be regrouped freely, so
+**Back to the goal.** For any state $\varphi$, $C\varphi = \varphi_{\text{even}} - \varphi_{\text{odd}}$. So $C\varphi = \varphi$ exactly when $\varphi$ has no odd part, and $C\varphi = -\varphi$ exactly when it has no even part. A code state $\psi$ reads 0, so $C\psi = \psi$. Now let bit flips hit it. Name the flipped qubits with a bit string $e = e_1e_0$, where $e_i = 1$ means “flip qubit $i$”, and write $X^{e}$ for the gate that does those flips. Flipping the bits where $e$ has a 1 is XOR with $e$, so $X^{e}\ket{x} = \ket{x \xor e}$. Recall that $f(x) = x_0 \xor x_1$ is the parity that the check computes (Step 3): the basis state $\ket{x}$ is even when $f(x) = 0$ and odd when $f(x) = 1$. Applied to the flips, $f(e)$ is the parity of the flips: 1 when an odd number of the two checked qubits are flipped. Then
 
-$$\begin{aligned} f(x \xor e) &= (x_0 \xor e_0) \xor (x_1 \xor e_1) \\ &= (x_0 \xor x_1) \xor (e_0 \xor e_1) \\ &= f(x) \xor f(e), \end{aligned}$$
+$$\begin{aligned} f(x \xor e) &= (x_0 \xor e_0) \xor (x_1 \xor e_1) \\ &\quad \text{(XORs can be reordered)} \\ &= (x_0 \xor x_1) \xor (e_0 \xor e_1) \\ &= f(x) \xor f(e). \end{aligned}$$
 
-where $f(e)$ is the parity of the flips: 1 when an odd number of the two checked qubits are flipped. Now apply this to the code state. It reads 0, so it has no odd part: $\psi$ is a sum of even basis states $\ket{x}$, those with $f(x) = 0$. The flips send each of them to $\ket{x \xor e}$, whose parity is $f(x \xor e) = f(x) \xor f(e) = f(e)$. So the damaged state $X^{e}\psi$ is a sum of basis states that all have the same parity, $f(e)$.
+Now apply this to the code state. It reads 0, so it has no odd part: $\psi$ is a sum of even basis states $\ket{x}$, those with $f(x) = 0$. The flips send each of them to $\ket{x \xor e}$, whose parity is $f(x \xor e) = f(x) \xor f(e) = f(e)$. So the damaged state $X^{e}\psi$ is a sum of basis states that all have the same parity, $f(e)$.
 
 If $e$ flips an odd number of the two checked qubits, then $f(e) = 1$. The damaged state has no even part, so $C(X^{e}\psi) = -X^{e}\psi$, and it reads 1 every time: the error is caught. If $e$ flips an even number, every basis state stays even, so $C(X^{e}\psi) = X^{e}\psi$, and it still reads 0. No circuit was traced. Step 9 extends this to every flip pattern and every check, with an argument that never looks at basis states.
 
@@ -348,11 +348,11 @@ Two flip patterns always satisfy one of the two equations (shown next), so "$E$ 
 
 **Where the minus sign comes from, on one qubit.** $ZX = \smat{0 & 1 \\ -1 & 0}$ and $XZ = \smat{0 & -1 \\ 1 & 0}$, so $ZX = -XZ$. Any two different flips on the same qubit ($X$ and $Z$, $X$ and $Y$, $Y$ and $Z$) anticommute, and every flip commutes with itself and with $I$. A state check agrees: for the check $Z$, $\ket{0}$ has a definite answer with label $+1$ (it reads 0), and $X\ket{0} = \ket{1}$ has label $-1$ (it reads 1).
 
-**On many qubits.** Both patterns are tensor products, so swapping the order of $C$ and $E$ swaps their two letters on each qubit separately (Conventions). Each qubit where both letters are flips, and the flips differ, contributes one minus sign:
+**On many qubits.** Both patterns are tensor products, so swapping the order of $C$ and $E$ swaps their two letters on each qubit separately (Conventions). Each qubit where both letters are flips, and the flips differ, contributes one minus sign. Let $m$ count the qubits where $C$ and $E$ carry different letters, neither of them $I$. Then
 
-$$CE = (-1)^{m}\,EC$$
+$$CE = (-1)^{m}\,EC.$$
 
-Here $m$ counts the qubits where $C$ and $E$ carry different letters, neither of them $I$. Odd $m$ means the answer flips; even $m$ means it does not.
+Odd $m$ means the answer flips; even $m$ means it does not.
 
 **Back to parity.** For a bit-parity check ($Z$ on a set $S$ of qubits) and a bit-flip pattern ($X$ on a set $F$), $m$ is the size of $S \cap F$, the number of checked bits that were flipped. So the rule says "the answer flips when an odd number of the checked bits are flipped", which is what parity counting gave in Steps 3 and 4 and the XOR argument gave in Step 7. Against the check $Z_0Z_1$: the error $X_0$ has overlap 1 and is detected; $X_0X_1$ has overlap 2 and is not; the sign flip $Z_0$ carries the same letter as the check, so $m = 0$ and it is invisible, as Step 6 found.
 
@@ -459,15 +459,15 @@ Set $H_X = H_Z = H$.
 
 In matrix form, $H_X$ is the vertex-to-edge incidence matrix, with one row per vertex, one column per edge, and a 1 wherever the vertex touches the edge. $H_Z$ is the face-to-edge incidence matrix, built the same way with one row per face. Mathematicians call these incidence maps boundary maps, and the constraint becomes the topological fact that the boundary of a boundary is empty. Such a pair of maps is called a chain complex, and every CSS code can be read as one. On a torus this recipe gives Kitaev's toric code [@kitaev03], which stores 2 qubits; on a flat patch it gives the surface code.
 
-**Recipe 3: products of two classical codes.** The hypergraph product of Tillich and Zémor [@tz14] takes any two classical parity-check matrices, $H_1$ of size $m_1\times n_1$ and $H_2$ of size $m_2\times n_2$, and builds
+**Recipe 3: products of two classical codes.** The hypergraph product of Tillich and Zémor [@tz14] takes any two classical parity-check matrices, $H_1$ of size $m_1\times n_1$ and $H_2$ of size $m_2\times n_2$, and builds the two check matrices below. In them, $I_n$ is the $n\times n$ identity matrix, $\otimes$ is the tensor product from Conventions applied to 0/1 matrices, and $[A \mid B]$ puts $A$ and $B$ side by side:
 
 $$\begin{aligned} H_X &= \big[\, H_1 \otimes I_{n_2} \;\big|\; I_{m_1} \otimes H_2^{\T} \,\big] \\ H_Z &= \big[\, I_{n_1} \otimes H_2 \;\big|\; H_1^{\T} \otimes I_{m_2} \,\big] \end{aligned}$$
 
-Here $I_n$ is the $n\times n$ identity matrix, $\otimes$ is the tensor product from Conventions applied to 0/1 matrices, and $[A \mid B]$ puts $A$ and $B$ side by side, so the code has $n_1n_2 + m_1m_2$ qubits. To check the constraint, multiply block by block, $[A \mid B]\,[C \mid D]^{\T} = AC^{\T} + BD^{\T}$, and use the product rule from Conventions:
+Counting the columns, the code has $n_1n_2 + m_1m_2$ qubits. To check the constraint, multiply block by block, $[A \mid B]\,[C \mid D]^{\T} = AC^{\T} + BD^{\T}$, and use the product rule from Conventions:
 
-$$\begin{aligned} H_X H_Z^{\T} &= (H_1 \otimes I_{n_2})(I_{n_1} \otimes H_2^{\T}) \\ &\quad + (I_{m_1} \otimes H_2^{\T})(H_1 \otimes I_{m_2}) \\ &= H_1\otimes H_2^{\T} + H_1\otimes H_2^{\T}. \end{aligned}$$
+$$\begin{aligned} H_X H_Z^{\T} &= (H_1 \otimes I_{n_2})(I_{n_1} \otimes H_2^{\T}) \\ &\quad + (I_{m_1} \otimes H_2^{\T})(H_1 \otimes I_{m_2}) \\ &= H_1\otimes H_2^{\T} + H_1\otimes H_2^{\T} \\ &\quad \text{(two equal terms cancel mod 2)} \\ &= 0 \pmod 2. \end{aligned}$$
 
-The two terms are equal, so they cancel mod 2. The constraint holds whatever the input codes are.
+The constraint holds whatever the input codes are.
 
 The key instance: <mark>the product of two repetition codes is the surface code.</mark> With the open repetition code on $d$ bits ($d - 1$ checks between neighbours), the product has $d^2 + (d-1)^2$ qubits and is the planar surface code with $k = 1$ and distance $d$. With the cyclic repetition code, where the last bit, bit $d - 1$, also neighbours bit 0, the product is the toric code. So the familiar sequence "repetition code, then surface code" is a single product step, and the surface code inherits its structure from the repetition code. The rotated surface code used in many experiments, such as $[[25, 1, 5]]$ for $d = 5$, is a more compact cousin of the planar code with the same distance. It is not literally a hypergraph product.
 
